@@ -1,0 +1,481 @@
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8" />#}
+{#  <meta name="viewport" content="width=device-width, initial-scale=1" />#}
+{#  <title>Login - Meridious Events & Travel</title>#}
+{#  <style>#}
+{#    @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap');#}
+{##}
+{#    body, html {#}
+{#      margin: 0;#}
+{#      padding: 0;#}
+{#      height: 100vh;#}
+{#      font-family: 'Times New Roman', serif;#}
+{#      display: flex;#}
+{#      justify-content: center;#}
+{#      align-items: center;#}
+{#      background: #f0f0f0;#}
+{#    }#}
+{##}
+{#    .container {#}
+{#      display: flex;#}
+{#      width: 700px;#}
+{#      height: 400px;#}
+{#      box-shadow: 0 0 15px rgba(0,0,0,0.2);#}
+{#      background: white;#}
+{#      border-radius: 8px;#}
+{#      overflow: hidden;#}
+{#    }#}
+{##}
+{#    .left-side {#}
+{#      flex: 1;#}
+{#      background: #f9f9f9;#}
+{#      display: flex;#}
+{#      flex-direction: column;#}
+{#      justify-content: center;#}
+{#      align-items: center;#}
+{#      padding: 20px;#}
+{#      color: #4a5a7a;#}
+{#    }#}
+{##}
+{#    .logo-icon {#}
+{#      width: 200px;#}
+{#      height: 200px;#}
+{#      margin-top: 15px;#}
+{#    }#}
+{##}
+{#    .logo-icon img {#}
+{#      max-width: 100%;#}
+{#      max-height: 200%;#}
+{#      object-fit: contain;#}
+{#    }#}
+{##}
+{#    .right-side {#}
+{#      background: linear-gradient(135deg, #4A90E2, #357ABD);#}
+{#      padding: 40px;#}
+{#      color: white;#}
+{#      display: flex;#}
+{#      flex-direction: column;#}
+{#      align-items: center;#}
+{#    }#}
+{##}
+{#    .right-side h2 {#}
+{#      font-family: 'Times New Roman', serif;#}
+{#      font-weight: 700;#}
+{#      font-size: 36px;#}
+{#      margin: 0 0 40px 0;#}
+{#      user-select: none;#}
+{#    }#}
+{##}
+{#    label {#}
+{#      font-weight: 700;#}
+{#      font-size: 14px;#}
+{#      letter-spacing: 1px;#}
+{#      margin-bottom: 8px;#}
+{#      display: block;#}
+{#      user-select: none;#}
+{#    }#}
+{##}
+{#    input[type="text"],#}
+{#    input[type="password"] {#}
+{#      width: 100%;#}
+{#      padding: 12px 20px;#}
+{#      margin-bottom: 10px;#}
+{#      border-radius: 30px;#}
+{#      border: none;#}
+{#      font-size: 16px;#}
+{#      color: #555;#}
+{#      outline: none;#}
+{#      box-sizing: border-box;#}
+{#    }#}
+{##}
+{#    input::placeholder {#}
+{#      color: #999;#}
+{#      font-weight: 400;#}
+{#    }#}
+{##}
+{#    .error-message {#}
+{#      color: #ffdddd;#}
+{#      font-size: 13px;#}
+{#      margin-bottom: 15px;#}
+{#      display: none;#}
+{#    }#}
+{##}
+{#    button {#}
+{#      width: 120px;#}
+{#      padding: 12px 0;#}
+{#      border-radius: 30px;#}
+{#      border: none;#}
+{#      background: white;#}
+{#      color: #2a7efb;#}
+{#      font-weight: 600;#}
+{#      font-size: 16px;#}
+{#      cursor: pointer;#}
+{#      user-select: none;#}
+{#      transition: background-color 0.3s ease;#}
+{#      align-self: center;#}
+{#      margin-top: 15px;#}
+{#    }#}
+{##}
+{#    button:hover {#}
+{#      background-color: #d0e2ff;#}
+{#    }#}
+{##}
+{#    a {#}
+{#      color: #fff;#}
+{#      font-size: 14px;#}
+{#      margin-top: 10px;#}
+{#      text-decoration: underline;#}
+{#    }#}
+{#  </style>#}
+{#</head>#}
+{#<body>#}
+{##}
+{##}
+{#  <div class="container">#}
+{#    <div class="left-side">#}
+{#        <center><div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 1100; width: 320px;">#}
+{#    {% if messages %}#}
+{#        {% for message in messages %}#}
+{#            <div class="toast custom-toast alert-{{ message.tags }} animate__animated animate__fadeInRight" role="alert" aria-live="assertive" aria-atomic="true" data-auto-dismiss="true">#}
+{#                <div class="d-flex">#}
+{#                    <div class="toast-body">#}
+{#                        {{ message }}#}
+{#                    </div>#}
+{#                    <button type="button" class="btn-close ms-auto me-2 mt-2" data-bs-dismiss="toast" aria-label="Close"></button>#}
+{#                </div>#}
+{#            </div>#}
+{#        {% endfor %}#}
+{#    {% endif %}#}
+{#</div></center>#}
+{#      <div class="logo-icon" aria-label="Meridious logo">#}
+{#        <img src="/static/dashboard/img/Logopng.png" alt="Meridious logo" />#}
+{#      </div>#}
+{#    </div>#}
+{#    <div class="right-side">#}
+{#      <h2>LOGIN</h2>#}
+{#      <form id="loginForm" action="/eventapp/login_post/" method="post" novalidate>#}
+{#        {% csrf_token %}#}
+{##}
+{#        <label for="username">USERNAME</label>#}
+{#        <input type="text" id="username" name="username" placeholder="enter your username"#}
+{#               required minlength="3" maxlength="30" />#}
+{#        <div id="usernameError" class="error-message">Username must be at least 3 characters.</div>#}
+{##}
+{#        <label for="password">PASSWORD</label>#}
+{#        <input type="password" id="password" name="password" placeholder="enter your password"#}
+{#               required minlength="5" maxlength="50" />#}
+{#        <div id="passwordError" class="error-message">Password must be at least 5 characters.</div>#}
+{##}
+{#        <button type="submit">submit</button>#}
+{#      </form>#}
+{#      <a href="/eventapp/forgottpassword/">forget password?</a>#}
+{#    </div>#}
+{#  </div>#}
+{##}
+{#  <script>#}
+{#    const form = document.getElementById('loginForm');#}
+{#    const username = document.getElementById('username');#}
+{#    const password = document.getElementById('password');#}
+{#    const usernameError = document.getElementById('usernameError');#}
+{#    const passwordError = document.getElementById('passwordError');#}
+{##}
+{#    form.addEventListener('submit', function (e) {#}
+{#      let valid = true;#}
+{##}
+{#      // Username validation#}
+{#      if (username.value.trim().length < 3) {#}
+{#        usernameError.style.display = "block";#}
+{#        valid = false;#}
+{#      } else {#}
+{#        usernameError.style.display = "none";#}
+{#      }#}
+{##}
+{#      // Password validation#}
+{#      if (password.value.trim().length < 5) {#}
+{#        passwordError.style.display = "block";#}
+{#        valid = false;#}
+{#      } else {#}
+{#        passwordError.style.display = "none";#}
+{#      }#}
+{##}
+{#      if (!valid) {#}
+{#        e.preventDefault();#}
+{#      }#}
+{#    });#}
+{#  </script>#}
+{#</body>#}
+{#</html>#}
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Meridious Events & Travel</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Animate.css for toasts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'Times New Roman', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f0f0f0;
+    }
+
+    .main-container {
+      display: flex;
+      width: 700px;
+      height: 400px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .left-side {
+      flex: 1;
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #4a5a7a;
+    }
+
+    .logo-icon {
+      width: 200px;
+      height: 200px;
+      margin-top: 15px;
+    }
+
+    .logo-icon img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .right-side {
+      background: linear-gradient(135deg, #5224ff, #5224ff);
+      padding: 40px;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .right-side h2 {
+      font-family: 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: 36px;
+      margin: 0 0 40px 0;
+      user-select: none;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: block;
+      user-select: none;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 20px;
+      margin-bottom: 10px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      color: #555;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    input::placeholder {
+      color: #999;
+      font-weight: 400;
+    }
+
+    .error-message {
+      color: #ffdddd;
+      font-size: 13px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    button[type="submit"] {
+      width: 120px;
+      padding: 12px 0;
+      border-radius: 30px;
+      border: none;
+      background: white;
+      color: #2a7efb;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease;
+      align-self: center;
+      margin-top: 15px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #d0e2ff;
+    }
+
+    a {
+      color: #fff;
+      font-size: 14px;
+      margin-top: 10px;
+      text-decoration: underline;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 768px) {
+      .main-container {
+        width: 100%;
+        height: 100vh;
+        flex-direction: column;
+        border-radius: 0;
+      }
+
+      .left-side,
+      .right-side {
+        flex: none;
+        height: 50%;
+        padding: 20px;
+      }
+
+      .right-side h2 {
+        font-size: 28px;
+        margin-bottom: 20px;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        font-size: 16px; /* Prevents zoom on iOS */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container-fluid p-0 m-0 h-100 d-flex justify-content-center align-items-center">
+    <div class="main-container">
+      <div class="left-side">
+        <div class="logo-icon">
+          <img src="/static/dashboard/img/Logopng.png" alt="Meridious logo" />
+        </div>
+      </div>
+      <div class="right-side">
+        <h2>LOGIN</h2>
+        <form id="loginForm" action="/eventapp/login_post/" method="post" novalidate>
+          {% csrf_token %}
+
+          <label for="username">USERNAME</label>
+          <input type="text" id="username" name="username" placeholder="enter your username"
+                 required minlength="3" maxlength="30" />
+          <div id="usernameError" class="error-message">Username must be at least 3 characters.</div>
+
+          <label for="password">PASSWORD</label>
+          <input type="password" id="password" name="password" placeholder="enter your password"
+                 required minlength="5" maxlength="50" />
+          <div id="passwordError" class="error-message">Password must be at least 5 characters.</div>
+
+          <button type="submit">submit</button>
+        </form>
+        <a href="/eventapp/forgottpassword/">forget password?</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Messages Container -->
+  <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 1100; width: 320px;">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="toast custom-toast alert-{{ message.tags }} animate__animated animate__fadeInRight" role="alert" aria-live="assertive" aria-atomic="true" data-auto-dismiss="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        {{ message }}
+                    </div>
+                    <button type="button" class="btn-close ms-auto me-2 mt-2" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+    // Toast initialization
+    document.addEventListener("DOMContentLoaded", function() {
+      const toasts = document.querySelectorAll(".custom-toast[data-auto-dismiss='true']");
+      toasts.forEach(toast => {
+        // Auto-dismiss after 4 seconds
+        setTimeout(() => {
+          toast.style.animation = "fadeOutRight 0.3s forwards";
+          setTimeout(() => {
+            toast.remove();
+          }, 500);
+        }, 4000);
+      });
+
+      // Close button functionality
+      document.querySelectorAll(".custom-toast .btn-close").forEach(btn => {
+        btn.addEventListener("click", function() {
+          const toast = this.closest(".custom-toast");
+          toast.style.animation = "fadeOutRight 0.2s forwards";
+          setTimeout(() => toast.remove(), 500);
+        });
+      });
+    });
+
+    // Form validation (unchanged)
+    const form = document.getElementById('loginForm');
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const usernameError = document.getElementById('usernameError');
+    const passwordError = document.getElementById('passwordError');
+
+    form.addEventListener('submit', function (e) {
+      let valid = true;
+
+      // Username validation
+      if (username.value.trim().length < 3) {
+        usernameError.style.display = "block";
+        valid = false;
+      } else {
+        usernameError.style.display = "none";
+      }
+
+      // Password validation
+      if (password.value.trim().length < 5) {
+        passwordError.style.display = "block";
+        valid = false;
+      } else {
+        passwordError.style.display = "none";
+      }
+
+      if (!valid) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

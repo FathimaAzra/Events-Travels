@@ -1,0 +1,148 @@
+{% extends 'admin/admin_dashboard.html' %}
+{% block body %}
+
+    <center>
+<div class="container-fluid m-5" id="a" style="border: 1px solid black; border-radius: 20px; padding: 2rem; max-width: 80rem;">
+  <h2 class="section__header">Edit About and slide</h2>
+
+  <form method="post" action="/eventapp/edit_about_and_slide_post/" enctype="multipart/form-data" class="needs-validation" novalidate>
+    {% csrf_token %}
+<input type="hidden" name="id" value="{{ data.id }}">
+    <!-- slide 1 -->
+      <div class="row mb-3">
+      <label for="image" class="col-sm-4 col-form-label">Image 1</label>
+      <div class="col-sm-8">
+          <img src="{{ data.photo_1 }}"  style="height:300px; width:500px; border-radius:20px; object-fit:cover;">
+        <input type="file" class="form-control w-75" id="image1" name="image1" accept="image/*" >
+        <div class="invalid-feedback">Please upload a valid image file.</div>
+      </div>
+    </div>
+
+        <!-- heading1 -->
+    <div class="row mb-3">
+      <label for="heading" class="col-sm-4 col-form-label">heading 1</label>
+      <div class="col-sm-8">
+        <textarea class="form-control" name="heading_1" id="heading_1" rows="4"  placeholder="Write your heading here..." >{{ data.heading1 }}</textarea>
+      </div>
+      </div>
+
+       <!-- Description_1 -->
+    <div class="row mb-3">
+      <label for="description" class="col-sm-4 col-form-label">Description 1</label>
+      <div class="col-sm-8">
+        <textarea class="form-control" name="description_1" id="description_1" rows="4" placeholder="Write your Description here..." >{{ data.description1 }}</textarea>
+      </div>
+      </div>
+
+
+
+      <!-- slide 2 -->
+      <div class="row mb-3">
+      <label for="image" class="col-sm-4 col-form-label">Image 2</label>
+      <div class="col-sm-8">
+          <img src="{{ data.photo_2 }}"  style="height:300px; width:500px; border-radius:20px; object-fit:cover;">
+
+        <input type="file" class="form-control w-75" id="image2" name="image2" accept="image/*" >
+        <div class="invalid-feedback">Please upload a valid image file.</div>
+      </div>
+    </div>
+
+           <!-- heading2 -->
+    <div class="row mb-3">
+      <label for="heading" class="col-sm-4 col-form-label">heading 2</label>
+      <div class="col-sm-8">
+        <textarea class="form-control" name="heading_2" id="heading_2" rows="4" placeholder="Write your heading here..." >{{ data.heading2 }}</textarea>
+      </div>
+      </div>
+
+
+            <!-- Description_2 -->
+    <div class="row mb-3">
+      <label for="description" class="col-sm-4 col-form-label">Description 2</label>
+      <div class="col-sm-8">
+        <textarea class="form-control" name="description_2" id="description_2" rows="4" placeholder="Write your Description here..." >{{ data.description2 }}</textarea>
+      </div>
+      </div>
+
+
+
+      <!-- slide 3 -->
+      <div class="row mb-3">
+      <label for="image" class="col-sm-4 col-form-label">Image 3</label>
+      <div class="col-sm-8">
+          <img src="{{ data.photo_3 }}"  style="height:300px; width:500px; border-radius:20px; object-fit:cover;">
+
+        <input type="file" class="form-control w-75" id="image3" name="image3" accept="image/*" >
+        <div class="invalid-feedback">Please upload a valid image file.</div>
+      </div>
+    </div>
+
+         <!-- heading3 -->
+    <div class="row mb-3">
+      <label for="heading" class="col-sm-4 col-form-label">heading3</label>
+      <div class="col-sm-8">
+        <textarea class="form-control" name="heading_3" id="heading_3" rows="4"  placeholder="Write your heading here..." >{{ data.heading3 }}</textarea>
+      </div>
+      </div>
+
+      <!-- Description_3 -->
+    <div class="row mb-3">
+      <label for="description" class="col-sm-4 col-form-label">Description 3</label>
+      <div class="col-sm-8">
+        <textarea class="form-control" name="description_3" id="description_3" rows="4"  placeholder="Write your Description here..." >{{ data.description3 }}</textarea>
+      </div>
+      </div>
+
+
+
+            <!-- Aboutus -->
+    <div class="row mb-3">
+      <label for="description" class="col-sm-4 col-form-label">About us</label>
+      <div class="col-sm-8">
+
+        <textarea class="form-control" name="aboutus" id="aboutus" rows="4" placeholder="Write your Description here..." >{{ data.about_us }}</textarea>
+      </div>
+      </div>
+
+
+            <!-- mission -->
+    <div class="row mb-3">
+      <label for="description" class="col-sm-4 col-form-label">Mission</label>
+      <div class="col-sm-8">
+        <textarea class="form-control" name="mission" id="mission" rows="4" placeholder="Write your mission here..." >{{ data.mission }}</textarea>
+      </div>
+      </div>
+       <!-- vission -->
+    <div class="row mb-3">
+      <label for="description" class="col-sm-4 col-form-label">Vission</label>
+      <div class="col-sm-8">
+        <textarea class="form-control" name="vission" id="vission" rows="4" placeholder="Write your vission here..." >{{ data.vission }}</textarea>
+      </div>
+      </div>
+
+       <!-- Submit Button -->
+    <div class="text-center mt-4">
+      <button type="submit" class="btn btn-primary px-5">Submit</button>
+    </div>
+
+  </form>
+</div>
+    </center>
+
+<!-- Bootstrap Validation Script -->
+<script>
+(() => {
+  'use strict';
+  const forms = document.querySelectorAll('.needs-validation');
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+})();
+</script>
+{% endblock %}

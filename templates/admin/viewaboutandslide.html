@@ -1,0 +1,101 @@
+{% extends 'admin/admin_dashboard.html' %}
+{% block body%}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>view enquiries</title>#}
+{#  <!-- Bootstrap 5 CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{#<body>#}
+    <center>
+   <div class="container-fluid m-5" id="a" >
+    <h3 class="mb-4">View about&slide</h3>
+
+    <!-- Date Filter Inputs -->
+
+
+    <!-- Complaints Table -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover" id="complaintTable">
+        <thead class="table-light">
+          <tr>
+            <th>Sl/no</th>
+            <th>photo_1</th>
+            <th>heading1</th>
+            <th>description1</th>
+            <th>photo_2</th>
+            <th>heading2</th>
+            <th>description2</th>
+            <th>image3</th>
+            <th>heading_3</th>
+            <th>description_3</th>
+            <th>About_us</th>
+            <th>Mission</th>
+            <th>Vission</th>
+            <th>Edit</th>
+          </tr>
+        </thead>
+        <tbody>
+         {% for i in data %} <!-- Sample Data Rows -->
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><img src="{{ i.photo_1 }}" height="200" width="100"></td>
+            <td>{{ i.heading1 }}</td>
+            <td>{{ i.description1}}</td>
+            <td><img src="{{ i.photo_2 }}" height="200" width="100"></td>
+            <td>{{ i.heading2 }}</td>
+            <td>{{ i.description2 }}</td>
+            <td><img src="{{ i.photo_3 }}" height="200" width="100"></td>
+            <td>{{ i.heading3 }}</td>
+            <td>{{ i.description3 }}</td>
+            <td>{{ i.about_us }}</td>
+            <td>{{ i.mission }}</td>
+            <td>{{ i.vission }}</td>
+            <td><a href="/eventapp/edit_add_aboutus_and_slide_get/{{ i.id }}" class="btn btn-sm btn-primary " style="margin-bottom: 10px;width: 100px">Edit</a></td>
+          </tr>
+          {% endfor %}
+          <!-- Add more rows as needed -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+    </center>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+  <script>
+    // Extend DataTables with custom date filtering
+    $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
+      const min = document.getElementById('fromDate').value;
+      const max = document.getElementById('toDate').value;
+      const dateStr = data[1]; // Date is column index 1
+      const date = new Date(dateStr);
+
+      const minDate = min ? new Date(min) : null;
+      const maxDate = max ? new Date(max) : null;
+
+      if ((!minDate || date >= minDate) && (!maxDate || date <= maxDate)) {
+        return true;
+      }
+      return false;
+    });
+
+    // Initialize DataTable and bind filter events
+    $(document).ready(function () {
+      const table = $('#complaintTable').DataTable({
+        pageLength: 5
+      });
+
+      $('#fromDate, #toDate').on('change', function () {
+        table.draw();
+      });
+    });
+  </script>
+{% endblock %}

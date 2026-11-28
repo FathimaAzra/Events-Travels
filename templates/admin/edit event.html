@@ -1,0 +1,74 @@
+
+{% extends 'admin/admin_dashboard.html' %}
+{% block body %}
+<div class="container-fluid m-5" id="a" style="border: 1px solid black; border-radius: 20px; padding: 2rem; max-width: 80rem;">
+  <h2 class="section__header">Edit Events</h2>
+
+  <form method="post" action="/eventapp/edit_event_post/" enctype="multipart/form-data" class="needs-validation" novalidate>
+    {% csrf_token %}
+      <input type="hidden" name="id" value="{{ data.id }}">
+
+    <!-- Owner Name -->
+    <div class="row mb-3">
+      <label for="evet_name" class="col-sm-4 col-form-label">Event Name</label>
+      <div class="col-sm-8">
+        <input type="text" class="form-control w-75" id="event_name" value="{{ data.event_name }}" name="event_name"
+               required pattern="^[A-Za-z\s]+$">
+        <div class="invalid-feedback">Please enter a name (letters only).</div>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="row mb-3">
+      <label for="description" class="col-sm-4 col-form-label">Description</label>
+      <div class="col-sm-8">
+        <textarea class="form-control"   name="description" id="description" rows="4" placeholder="Write your Description here..." required>{{ data.description }}</textarea>
+      </div>
+      </div>
+
+    <div class="row mb-3">
+        <label for="image" class="col-sm-4">Image</label>
+        <div class="col-sm-8">
+            <img  src="{{ data.image }}" alt="Image" style="height:300px; width:500px; border-radius:20px; object-fit:cover;">
+          <input type="file" class="form-control" id="image"
+                 name="image" accept=".jpg,.jpeg,.png">
+          <div class="invalid-feedback">Upload a valid image (jpg, jpeg, png).</div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+      <label for="more_description" class="col-sm-4 col-form-label">More Description</label>
+      <div class="col-sm-8">
+          <textarea class="form-control w-75" id="more_description" name="more_description" required>{{ data.more_description }}</textarea>
+
+      </div>
+
+
+
+
+    <!-- Submit -->
+    <div class="row mb-3">
+      <div class="offset-sm-4 col-sm-8">
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Bootstrap Validation Script -->
+<script>
+(() => {
+  'use strict';
+  const forms = document.querySelectorAll('.needs-validation');
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+})();
+</script>
+{% endblock %}

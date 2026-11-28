@@ -1,0 +1,39 @@
+{% extends 'admin/admin_dashboard.html' %}
+{% block body %}
+
+    <center>
+ <div class="container-fluid m-5" id="a" style="border: 1px solid black;border-radius: 80px;padding: 2rem;width: 82rem">
+     <h2 class="section__header">View Vehicle</h2>
+    <table id="registrationTable" class="table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th>sl/no</th>
+          <th>Car name</th>
+          <th>image</th>
+            <th>availability</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Sample Data Row -->
+        {% for i in data %}
+
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ i.car_name }}</td>
+          <td><img src="{{ i.vehicle_image }}" style="height: 100px;width: 100px"></td>
+          <td>{{ i.availability}}</td>
+            <td>
+                <a href="/eventapp/viewedit_vehicle/{{ i.id }}" class="btn btn-sm btn-primary " style="margin-bottom: 10px;width: 100px">Edit</a>
+                <a href="/eventapp/delete_vehicles/{{ i.id }}" class="btn btn-sm btn-danger " style="margin-bottom: 10px;width: 100px;background-color: red">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+        <!-- Add more rows dynamically from backend -->
+      </tbody>
+    </table>
+  </div>
+    </center>
+
+
+{% endblock %}

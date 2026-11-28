@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="slider-container">
+    <div class="slider-wrapper">
+        <div class="slide slide1">
+            <div class="header__content">
+                <p class="slide-subtitle">EXPLORE THE WORLD WITH LOVE</p>
+                <h1 class="slide-title">Globally Managing All The Right Services We Take Care Of You! Curating Experience, Creating Memories</h1>
+                <div class="header__btns">
+                    <a href="/eventapp/enguiry_get/"><button class="btn btn-primary">Book A Trip Now</button></a>
+                </div>
+            </div>
+        </div>
+        <div class="slide slide2">
+            <div class="header__content">
+                <p class="slide-subtitle">EVENT MANAGEMENT</p>
+                <h1 class="slide-title">We Plan, Organize, and Execute Perfect Events!</h1>
+                <div class="header__btns">
+                    <a href="/eventapp/enguiry_get/"><button class="btn btn-primary">Reserve Your Seat</button></a>
+                </div>
+            </div>
+        </div>
+        <div class="slide slide3">
+            <div class="header__content">
+                <p class="slide-subtitle">START YOUR JOURNEY</p>
+                <h1 class="slide-title">Discover Amazing Services Curated Just for You!</h1>
+                <div class="header__btns">
+                    <a href="/eventapp/enguiry_get/"><button class="btn btn-primary">Start Your Journey</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arrows -->
+    <button class="arrow left">&#10094;</button>
+    <button class="arrow right">&#10095;</button>
+</div>
+
+<style>
+.slider-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 90vh;
+    max-width: 1200px;
+    margin: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.slider-wrapper {
+    display: flex;
+    width: 300%; /* 3 slides */
+    height: 100%;
+    transition: transform 0.8s ease;
+}
+
+.slide {
+    flex: 0 0 100%;
+    height: 100%;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+}
+
+.slide1 { background: url('YOUR_FIRST_IMAGE_URL') center/cover no-repeat; }
+.slide2 { background: url('YOUR_SECOND_IMAGE_URL') center/cover no-repeat; }
+.slide3 { background: url('YOUR_THIRD_IMAGE_URL') center/cover no-repeat; }
+
+.header__content {
+    color: #fff;
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+    padding: 0 20px;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+}
+
+.header__btns .btn {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.header__btns .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+.arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    font-size: 2rem; color: #fff; background: rgba(0,0,0,0.3);
+    border: none; padding: 10px 15px; cursor: pointer; border-radius: 50%; z-index: 10;
+}
+.arrow:hover { background: rgba(0,0,0,0.6); }
+.arrow.left { left: 20px; }
+.arrow.right { right: 20px; }
+
+@media (max-width:768px) {
+    .header__content { top: 45%; }
+    .header__content h1 { font-size: 2rem; }
+    .header__content p { font-size: 1.2rem; }
+    .header__btns .btn { padding: 0.8rem 2rem; font-size: 0.95rem; }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    const wrapper = document.querySelector(".slider-wrapper");
+    const slides = document.querySelectorAll(".slide");
+    const leftArrow = document.querySelector(".arrow.left");
+    const rightArrow = document.querySelector(".arrow.right");
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    function updateSlide() {
+        wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateSlide();
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateSlide();
+    }
+
+    rightArrow.addEventListener("click", nextSlide);
+    leftArrow.addEventListener("click", prevSlide);
+
+    setInterval(nextSlide, 5000); // Auto slide
+});
+</script>
+
+
+
+</body>
+</html>

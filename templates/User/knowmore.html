@@ -1,0 +1,415 @@
+
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERIDIOUS</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Remixicon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Custom Styles (adapted for Bootstrap) -->
+    <link rel="stylesheet" href="/static/dashboard/style.css">
+    <style>
+        /* Custom overrides for Bootstrap */
+        .navbar-brand img { height: 3rem; width: 120%; }
+        .hero-slide { height: 100vh; background-size: cover; background-position: center; display: flex; align-items: center; position: relative; }
+        .hero-overlay { background: rgba(240, 248, 255, 0.9); padding: 2rem; border-radius: 1rem; }
+        .flip-card { perspective: 1000px; height: 450px; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d; }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 15px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .flip-card-front { background: white; }
+        .flip-card-front img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .flip-card:hover .flip-card-front img { transform: scale(1.1); }
+        .flip-card-back { background: linear-gradient(135deg, #ff7f50 0%, #ff6b35 100%); color: white; transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; padding: 25px; gap: 10px; }
+        .gallery-carousel .carousel-item img { height: 500px; object-fit: cover; border-radius: 16px; }
+        .testimonial-carousel .carousel-item { text-align: center; padding: 2rem; }
+        .review-card { background: #f9fbfa; border-radius: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.1); padding: 2rem; }
+        .stars { color: #f5c518; font-size: 1.5rem; }
+{#        .footer-col { margin-bottom: 2rem; }#}
+        @media (max-width: 100%) {
+            .hero-slide { height: 70vh; }
+            .gallery-carousel .carousel-item img { height: 300px; }
+            .flip-card { height: 400px; }
+        }
+
+
+  }
+}
+        body {
+margin-left: auto;
+margin-right: auto;
+color: #555;
+font-size: 15px;
+line-height: 1.5;
+}
+.values-box {
+background:linear-gradient(135deg, #381eff 0%, #00ffc9 100%);
+color: white;
+margin: 40px auto;
+padding: 25px 0;
+width: 70%;
+display: flex;
+justify-content: space-around;
+align-items: center;
+border-radius: 12px;
+box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+}
+.value-item {
+text-align: center;
+font-size: 15px;
+}
+.section-wrap {
+display: flex;
+justify-content: space-around;
+margin-top: 50px;
+background: white;
+padding: 40px;
+border-radius: 18px;
+}
+.section {
+width: 40%;
+font-size: 15px;
+line-height: 1.5;
+color: #333;
+}
+.section h3 {
+color: #0d5c48;
+font-size: 20px;
+}
+.btn {
+display: block;
+margin: 35px auto 0;
+background: #0024ff;
+color: white;
+padding: 12px 28px;
+text-decoration: none;
+border-radius: 6px;
+font-size: 15px;
+}
+
+ .whatsapp-icon {
+  width: 100%;
+  height: 100%;
+}
+.instagram-icon {
+    font-size: 40px; /* adjust size */
+    background: linear-gradient(45deg,
+    #f58529,
+    #feda77,
+    #dd2a7b,
+    #8134af,
+    #515bd4
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+    </style>
+</head>
+<body>
+
+
+
+
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top shadow-sm">
+  <div class="container-fluid justify-content-center">
+
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center me-4" href="#">
+      <img src="/static/dashboard/img/Side_logo_png[1].png" alt="MERIDIOUS" style="height: 3rem; width: auto;">
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Nav Links -->
+    <div class="collapse navbar-collapse justify-content-center position-relative" id="navbarNav">
+
+      <!-- Close Button -->
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-2 d-lg-none" id="mobileCloseBtn"></button>
+
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link" href="/eventapp/user_dashboard/">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="/eventapp/knowmore_get/">ABOUT US</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">OUR SERVICES</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/eventapp/text_get/">Taxis On Call</a></li>
+            <li><a class="dropdown-item" href="/eventapp/cardetails_get/">Rent a Car</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="/eventapp/eventdetails_get/">EVENT MANAGEMENT</a></li>
+        <li class="nav-item"><a class="nav-link" href="/eventapp/packagedetails_get/">TOURS AND TRAVELS</a></li>
+        <li class="nav-item"><a class="nav-link" href="/eventapp/user_dashboard/">GALLERY</a></li>
+        <li class="nav-item"><a class="nav-link" href="/eventapp/user_dashboard/">TESTIMONIALS</a></li>
+      </ul>
+        
+    </div>
+  </div>
+</nav>
+
+    <br>
+    <br>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const mobileCloseBtn = document.getElementById('mobileCloseBtn');
+    const navbarCollapse = document.getElementById('navbarNav');
+
+    mobileCloseBtn.addEventListener('click', function() {
+      // Collapse the navbar using Bootstrap collapse API
+      const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse) || new bootstrap.Collapse(navbarCollapse);
+      bsCollapse.hide();
+    });
+  });
+</script>
+
+
+
+
+
+
+
+<!-- =========================
+     Toast Message Container
+========================= -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="toast custom-toast alert-{{ message.tags }}
+                  animate__animated animate__fadeInRight
+                  align-items-center text-white bg-{{ message.tags }}
+                  border-0 shadow-sm"
+           role="alert"
+           aria-live="assertive"
+           aria-atomic="true"
+           data-bs-autohide="true"
+           data-bs-delay="4000">
+
+        <div class="d-flex">
+          <div class="toast-body">
+            {{ message }}
+          </div>
+          <button type="button"
+                  class="btn-close btn-close-white me-2 m-auto"
+                  data-bs-dismiss="toast"
+                  aria-label="Close">
+          </button>
+        </div>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+
+{##}
+{#     <!-- About Us Section -->#}
+{##}
+{#    <section id="about" class="py-5">#}
+{##}
+{#        {% for i in data_8 %}#}
+{##}
+{##}
+{#        <div class="container-fluid">#}
+{#            <div class="row justify-content-center text-center mb-4">#}
+{#                <div class="col-md-8">#}
+{#                    <h2 class="display-5 fw-bold mb-3">"About Us</h2>#}
+{#                    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>#}
+{##}
+{##}
+{##}
+{##}
+{##}
+{##}
+{#<section class="aboutShowcase fade-in-section" id="about" style="background-color: #fb7ad970;font-family:'Perpetua Titling MT'">#}
+{#    <h2>-Explore Deep Into Meridious-</h2>#}
+{#                </div>#}
+{#            <div class="row">#}
+{#                <br><br>#}
+{#                <div class="col-lg-8 mx-auto">#}
+{#                    <p class="text-muted lh-lg">{{ i.about_us }}</p>#}
+{#                    <h5 class="text-primary">Mission</h5>#}
+{#                    <ul class="text-muted">#}
+{#                        <li>{{ i.mission }}</li>#}
+{#                    </ul>#}
+{#                    <h5 class="text-primary">Vission</h5>#}
+{#                    <ul class="text-muted">#}
+{#                        <li>{{ i.vission }}</li>#}
+{#                    </ul>#}
+{#                </div>#}
+{#            </div>#}
+{##}
+{#        </div>#}
+{#        {% endfor %}#}
+{#    </section>#}
+
+
+<br>
+<br>
+<br>
+    <div class="container">
+         {% for i in data_8 %}
+<h1>About us<br>Vision and Values</h1>
+<p class="subtitle">
+{{ i.about_us }}
+</p>
+
+
+<div class="values-box">
+ <h2>-Explore Deep Into Meridious-</h2>
+</div>
+
+
+<div class="section-wrap">
+<div class="section">
+<h3>Mission</h3>
+<p>{{ i.mission }}</p>
+</div>
+
+
+<div class="section">
+<h3>Vision</h3>
+<p>{{ i.vission }}</p>
+</div>
+</div>
+{% endfor %}
+
+</div>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-dark text-white py-5 fade-in-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 footer-col">
+                    <h5 class="text-warning mb-3">Explore More</h5>
+                    <p class="text-light">Explore the world with ease and excitement through our all-in-one bus travel platform. Your journey begins here.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/people/Meridious-Travels/61569379574595" class="text-light fs-4"><i class="ri-facebook-fill" style="color: #1877F2;font-size: 40px"></i></a>
+                        <a href="https://www.instagram.com/meridious______holidays?igsh=d3cxcXBnMzVhYXJu" class="text-light fs-4"><i class="ri-instagram-line instagram-icon" ></i>
+
+
+</a>
+
+                        <!-- WhatsApp Link -->
+                        <a href="https://wa.me/9746694288" target="_blank" class="text-light fs-4"><i class="ri-whatsapp-fill"  style="color: #25D366; font-size: 40px" ></i></a>
+                         <a href="tel:+919746694288" class="text-light fs-4"><i class="ri-phone-fill" style="font-size: 40px"></i></a>
+                       <a href="https://www.google.com/maps?q=11.278253985320394, 75.83681256933869"
+                           target="_blank"
+                           class="text-light fs-4 d-flex align-items-center"
+                           title="Open in Google Maps">
+                            <i class="ri-map-pin-fill me-1" style="color: #FF5733; font-size: 40px"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 footer-col">
+                    <h5 class="text-warning mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/eventapp/user_dashboard/" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="/eventapp/packagedetails_get/" class="text-light text-decoration-none">Travels</a></li>
+                        <li><a href="/eventapp/eventdetails_get/" class="text-light text-decoration-none">Events</a></li>
+                        <li><a href="/eventapp/cardetails_get/" class="text-light text-decoration-none">Rents</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 footer-col">
+                    <h5 class="text-warning mb-3">Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="" class="text-light text-decoration-none"><i class="ri-phone-fill me-2"></i>+91 9072311414</a></li>
+                        <li><a href="" class="text-light text-decoration-none"><i class="ri-phone-fill me-2"></i>+91 9539311414</a></li>
+                        <li><a href="" class="text-light text-decoration-none"><i class="ri-record-mail-line me-2"></i>ceo.meridiousevents@gmail.com</a></li>
+                        <li><a href="" class="text-light text-decoration-none"><i class="ri-map-pin-2-fill me-2"></i>GOVT. Medical College Campus, Kozhikode</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6 footer-col">
+                    <h5 class="text-warning mb-3">Quick Enquiry</h5>
+                    <form action="/eventapp/quick_enquiry_post/" method="post">
+                        {% csrf_token %}
+                        <div class="mb-2"><input type="text" name="name" class="form-control" placeholder="Name" required></div>
+                        <div class="mb-2"><input type="email" name="email" class="form-control" placeholder="Email" required></div>
+                        <div class="mb-2"><input type="tel" name="phone" class="form-control" placeholder="Phone number" required></div>
+                        <div class="mb-3"><textarea name="message" class="form-control" rows="3" placeholder="Message" required></textarea></div>
+                        <button type="submit" class="btn btn-warning w-100">Submit</button>
+                    </form>
+                </div>
+            </div>
+            <hr>
+            <div class="row justify-content-center text-center">
+                <div class="col-md-6">
+                    <p class="mb-0">Copyright © 2025. All rights reserved.</p>
+                    <p>Distributed by <a href="#" class="text-white text-decoration-none">NEXURE</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+        $(document).ready(function() {
+            // Package Booking
+            $('.open-package-form').click(function() {
+                $('#packageId').val($(this).data('id'));
+                $('#package_name').val($(this).data('name'));
+                $('#packageModal').modal('show');
+            });
+
+            // Event Booking
+            $('.open-event-form').click(function() {
+                $('#eventId').val($(this).data('id'));
+                $('#event_name').val($(this).data('name'));
+                $('#eventModal').modal('show');
+            });
+
+            // Taxi Booking
+            $('.open-booking-form').click(function() {
+                $('#taxiId').val($(this).data('id'));
+                $('#taxiName').val($(this).data('name'));
+                $('#taxiModal').modal('show');
+            });
+
+            // Toggle More Details
+            $('.more-link').on('click', function(e) {
+                e.preventDefault();
+                const id = $(this).data('id');
+                const section = $(this).data('section') || '';
+                const target = $(`#${section}more-details-${id}`);
+                target.toggle();
+                $(this).text(target.is(':visible') ? 'Less...' : 'More...');
+            });
+        });
+
+        // Toast Auto-dismiss
+        document.addEventListener('DOMContentLoaded', function() {
+            var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            var toastList = toastElList.map(function(toastEl) {
+                return new bootstrap.Toast(toastEl);
+            });
+            toastList.forEach(toast => toast.show());
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

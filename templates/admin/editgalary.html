@@ -1,0 +1,158 @@
+{#{% extends 'admin/admin_dashboard.html' %}#}
+{#{% block body %}#}
+{#<div class="container-fluid m-5" id="a" style="border: 1px solid black; border-radius: 20px; padding: 2rem; max-width: 80rem;">#}
+{##}
+{#  <h2 class="section__header">Add Gallery</h2>#}
+{##}
+{#  <form method="post" action="/eventapp/addgalary_post/" enctype="multipart/form-data" class="needs-validation" novalidate>#}
+{#    {% csrf_token %}#}
+{##}
+{#    <!-- Title -->#}
+{#    <div class="row mb-3">#}
+{#      <label for="title" class="col-sm-4 col-form-label">Title</label>#}
+{#      <div class="col-sm-8">#}
+{#        <input type="text" class="form-control w-75" id="title" name="title" #}
+{#               required minlength="3" maxlength="50" pattern="^[A-Za-z0-9\s]+$">#}
+{#        <div class="invalid-feedback">Please enter a valid title (letters/numbers, 3–50 characters).</div>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Image 1 -->#}
+{#    <div class="row mb-3">#}
+{#      <label for="image_1" class="col-sm-4 col-form-label">Image 1</label>#}
+{#      <div class="col-sm-8">#}
+{#        <input type="file" class="form-control w-75" id="image_1" name="image_1" accept="image/*" required>#}
+{#        <div class="invalid-feedback">Please upload the first image (jpg, png, jpeg).</div>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Image 2 -->#}
+{#    <div class="row mb-3">#}
+{#      <label for="image_2" class="col-sm-4 col-form-label">Image 2</label>#}
+{#      <div class="col-sm-8">#}
+{#        <input type="file" class="form-control w-75" id="image_2" name="image_2" accept="image/*" required>#}
+{#        <div class="invalid-feedback">Please upload the second image (jpg, png, jpeg).</div>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Image 3 -->#}
+{#    <div class="row mb-3">#}
+{#      <label for="image_3" class="col-sm-4 col-form-label">Image 3</label>#}
+{#      <div class="col-sm-8">#}
+{#        <input type="file" class="form-control w-75" id="image_3" name="image_3" accept="image/*" required>#}
+{#        <div class="invalid-feedback">Please upload the third image (jpg, png, jpeg).</div>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Submit -->#}
+{#    <div class="row mb-3">#}
+{#      <div class="offset-sm-4 col-sm-8">#}
+{#        <button type="submit" class="btn btn-success">Submit</button>#}
+{#      </div>#}
+{#    </div>#}
+{#  </form>#}
+{#</div>#}
+{##}
+{#<!-- Bootstrap Validation Script -->#}
+{#<script>#}
+{#(() => {#}
+{#  'use strict';#}
+{#  const forms = document.querySelectorAll('.needs-validation');#}
+{#  Array.from(forms).forEach(form => {#}
+{#    form.addEventListener('submit', event => {#}
+{#      if (!form.checkValidity()) {#}
+{#        event.preventDefault();#}
+{#        event.stopPropagation();#}
+{#      }#}
+{#      form.classList.add('was-validated');#}
+{#    }, false);#}
+{#  });#}
+{#})();#}
+{#</script>#}
+{#{% endblock %}#}
+
+
+
+
+
+{% extends 'admin/admin_dashboard.html' %}
+{% block body %}
+<div class="container-fluid m-5" id="a" style="border: 1px solid black; border-radius: 20px; padding: 2rem; max-width: 80rem;">
+
+  <h2 class="section__header">Edit Gallery</h2>
+
+  <form method="post" action="/eventapp/edit_galary/" enctype="multipart/form-data" class="needs-validation" novalidate>
+    {% csrf_token %}
+
+    <!-- Title -->
+    <div class="row mb-3">
+      <label for="title" class="col-sm-4 col-form-label">Title</label>
+      <div class="col-sm-8">
+          <input type="hidden" name="id" value="{{ data.id }}">
+        <input type="text" class="form-control w-75" id="title" name="title" value="{{ data.title }}">
+        </div>
+      </div>
+
+    <!-- Image 1 -->
+    <div class="row mb-2">
+      <label for="image_1" class="col-sm-4 col-form-label">Image 1</label>
+      <div class="col-sm-8">
+          <img src="{{ data.image_1 }}"  style="height:300px; width:500px; border-radius:20px; object-fit:cover;"/>
+        <input type="file" class="form-control w-75" id="image_1" name="image_1"
+               accept=".jpg,.jpeg,.png" required>
+        <div class="invalid-feedback">
+          Please upload the first image (jpg, jpeg, or png only).
+        </div>
+      </div>
+    </div>
+
+{#    <!-- Image 2 -->#}
+{#    <div class="row mb-3">#}
+{#      <label for="image_2" class="col-sm-4 col-form-label">Image 2</label>#}
+{#      <div class="col-sm-8">#}
+{#        <input type="file" class="form-control w-75" id="image_2" name="image_2"#}
+{#               accept=".jpg,.jpeg,.png" required>#}
+{#        <div class="invalid-feedback">#}
+{#          Please upload the second image (jpg, jpeg, or png only).#}
+{#        </div>#}
+{#      </div>#}
+{#    </div>#}
+{##}
+{#    <!-- Image 3 -->#}
+{#    <div class="row mb-3">#}
+{#      <label for="image_3" class="col-sm-4 col-form-label">Image 3</label>#}
+{#      <div class="col-sm-8">#}
+{#        <input type="file" class="form-control w-75" id="image_3" name="image_3"#}
+{#               accept=".jpg,.jpeg,.png" required>#}
+{#        <div class="invalid-feedback">#}
+{#          Please upload the third image (jpg, jpeg, or png only).#}
+{#        </div>#}
+{#      </div>#}
+{#    </div>#}
+
+    <!-- Submit -->
+    <div class="row mb-3">
+      <div class="offset-sm-4 col-sm-8">
+        <button type="submit" class="btn btn-success">Submit</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<!-- Bootstrap Validation Script -->
+<script>
+(() => {
+  'use strict';
+  const forms = document.querySelectorAll('.needs-validation');
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+})();
+</script>
+{% endblock %}

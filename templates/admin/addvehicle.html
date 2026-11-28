@@ -1,0 +1,74 @@
+
+
+
+
+{% extends 'admin/admin_dashboard.html' %}
+{% block body %}
+
+    <center>
+<div class="container-fluid m-5" id="a" style="border: 1px solid black; border-radius: 20px; padding: 2rem; max-width: 80rem;">
+  <h2 class="section__header">Add Vehicle</h2>
+
+  <form method="post" action="/eventapp/addvehicle_post/" enctype="multipart/form-data" class="needs-validation" novalidate>
+    {% csrf_token %}
+
+
+    <!-- Name -->
+    <div class="row mb-3">
+      <label for="type" class="col-sm-4 col-form-label">Car name</label>
+      <div class="col-sm-8">
+        <input type="text" class="form-control w-75" id="type" name="type"
+               required>
+      </div>
+    </div>
+
+
+    <!-- Image -->
+    <div class="row mb-3">
+      <label for="image_vehicle" class="col-sm-4 col-form-label">Image</label>
+      <div class="col-sm-8">
+        <input type="file" class="form-control w-75" id="image_vehicle" name="image_vehicle" accept="image/*" required>
+        <div class="invalid-feedback">Please upload a vehicle image.</div>
+      </div>
+    </div>
+
+    <!-- Availability -->
+    <div class="row mb-3">
+      <label for="availability" class="col-sm-4 col-form-label">Availability</label>
+      <div class="col-sm-8">
+        <select id="availability" name="availability" class="form-select w-75" required>
+          <option value="">-- Select availability --</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+        <div class="invalid-feedback">Please select availability.</div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="row mb-3">
+      <div class="offset-sm-4 col-sm-8">
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
+    </div>
+  </form>
+</div>
+    </center>
+
+<!-- Bootstrap Validation Script -->
+<script>
+(() => {
+  'use strict';
+  const forms = document.querySelectorAll('.needs-validation');
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+})();
+</script>
+{% endblock %}
